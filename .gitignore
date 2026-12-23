@@ -1,2 +1,3 @@
 main
-better_onegin.txt
+*.txt
+*.py
