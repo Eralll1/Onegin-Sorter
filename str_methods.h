@@ -2,14 +2,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-struct string{
+typedef struct String{
     char* ptr_start;
     char* ptr_end;
-};
+} String;
 
-
-void swap(void* first, void* second, size_t size);
-int is_good(char letter);
 
 int str_compar(const void* first_, const void* second_);
 int str_compar_rev(const void* first_, const void* second_);

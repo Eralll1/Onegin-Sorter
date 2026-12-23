@@ -1,30 +1,37 @@
 # Onegin sorter
-This project is aimed to bring more order to the good old Pushkin's poem "Eugeon Onegin"
-Do not take this seriously, made purely for educational purposes
+This project is aimed to bring more order to the good old Pushkin's poem "Eugeon Onegin".
+Do not take this seriously.
 
 ## Compilation
 
 You can compile it with 
-> gcc main.c str_sort.c -o main
+
+```bash
+gcc main.c str_sort.c -o main
+```
 
 ## Usage
 
-Program takes relative / absolute path of a text file and prints the resualt into the stdout.
-> main -i input_file.txt
+Program takes a path to a text file and prints the resualt into the stdout.
 
-Output consists of 2 shuffled copies of the poem and an unshuffled one.
-The fisrt is marked with "$SORTED"
-The second is marked with "$REVERSED"
+```bash
+main -i input_file.txt
+```
+
+Output consists of 2 shuffled copies of the poem and an unshuffled one.<br>
+The fisrt is marked with "$SORTED"<br>
+The second is marked with "$REVERSED"<br>
 The last one is marked with "$BORING"
 
 The first one is sorted from left ot right in alphabetical order ignoring punctiation using quicksort algorith.
 The second one is sorted from rigth to left
 
 ### Exit codes:
-
-0 - program worked without errors
-1 - file was not provided
-2 - program could not parse the file
+| Code | Meaning |
+|---|---|
+| 0 | program worked without errors |
+| 1 | file was not provided |  
+| 2 | program could not parse the file |
 
 ## How works
 
@@ -36,10 +43,11 @@ Command line argumnets are parsed via getopt
 
 ## Code organization
 
-file str_sort.c contains method for sorting array of strings
-file main.c does the main logic of program: handling input and output
+- [str_methods.c](str_methods.c) contains methods for sorting array of strings<br>
+- [main.c](main.c) does the main logic of program: handling input and output.
 
-Main logic is wraped in parsedFile struct (it is a container for pointers to dynamic allocated memory)
-Code in main.c is nicely organized using prototypes
-Functions in main.c work with a pointer to a parsedFile witch has "state" field that denotes how successful function was
-All string related functions are separated into its own functions
+Main logic is wraped in `parsedFile` struct (it is a container for pointers to dynamically allocated memory)
+
+Code in [main.c](main.c) is nicely organized using prototypes<br>
+Functions in main.c work with a pointer to a parsedFile witch has "state" field that denotes how successful function was<br>
+All string related functions are broken down to its core components separeted to their own functions

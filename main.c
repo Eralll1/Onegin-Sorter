@@ -6,70 +6,52 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-#include "str_sort.h"
+#include "str_methods.h"
 
 
-enum ExitCodes {
+typedef enum ExitCodes {
     EXIT_OK = 0,
     EXIT_NO_FILE = 1,
     EXIT_BAD_FILE = 2,
-};
+} ExitCodes;
 
-enum RetCodes {
+typedef enum RetCodes {
     RET_OK = 0,
     RET_FAIL,
-};
+} RetCodes;
 
-enum FileState {
+typedef enum FileState {
     FILE_OK = 0,
     FILE_BAD_NAME,
     // FILE_BAD_CONTENT,
-};
+} FileState;
 
-struct parsedFile {
+typedef struct parsedFile {
     size_t text_length;
     size_t line_amount;
     char* text_shifted;
     char* text_real;
     int state;
-    struct string* pointers;
-};
-
-// TODO 
-
-// + README
-// ++ enum exit codes (docs)
-
-// ++ prototypes
-// ++ move main to start (+ reordering)
-
-
-// ++ merge read file and parse lines with return in struct
-// ++ return codes instead of exceptions
-
-// ++ getopt
-
-// EXTRA
-
-// ++ OOP
-// ++ file separation
+    String* pointers;
+} parsedFile;
 
 
 
-struct parsedFile parseFile(const char* filename);
 
-void read_file(struct parsedFile* file, const char *filename);
-void set_file_size(struct parsedFile* file, const char* filename);
-void prepare_lines(struct parsedFile* file);
+parsedFile parse_file(const char* filename);
 
-void set_both_pointers(struct parsedFile* file);
-void set_st_pointers(struct parsedFile* file);
-void set_end_pointers(struct parsedFile* file); 
+void read_file          (parsedFile* file, const char *filename);
+void set_file_size      (parsedFile* file, const char* filename);
+void prepare_lines      (parsedFile* file);
 
-void print_sorted(struct parsedFile* file);
-void print_un_sorted(struct parsedFile* file);
+void set_both_pointers  (parsedFile* file);
+void set_st_pointers    (parsedFile* file);
+void set_end_pointers   (parsedFile* file); 
 
-void destroy_parsed_file(struct parsedFile* file);
+void print_sorted       (parsedFile* file);
+void print_un_sorted    (parsedFile* file);
+
+void destroy_parsed_file(parsedFile* file);
 
 
 int main(int argc, char** argv){
@@ -90,7 +72,7 @@ int main(int argc, char** argv){
         }
     }
 
-    struct parsedFile file = parseFile(input_file);
+    parsedFile file = parse_file(input_file);
 
     // error handling
     switch (file.state) {
@@ -117,8 +99,8 @@ int main(int argc, char** argv){
 }
 
 
-struct parsedFile parseFile(const char* filename){
-    struct parsedFile res = {};
+parsedFile parse_file(const char* filename){
+    parsedFile res = {};
 
     assert(filename != NULL);
 
@@ -136,12 +118,12 @@ struct parsedFile parseFile(const char* filename){
     return res;
 }
 
-void destroy_parsed_file(struct parsedFile* file){
+void destroy_parsed_file(parsedFile* file){
     free(file->text_real);
     free(file->pointers);
 }
 
-void set_file_size(struct parsedFile* file, const char* filename){
+void set_file_size(parsedFile* file, const char* filename){
 
     struct stat st = {};
 
@@ -153,7 +135,7 @@ void set_file_size(struct parsedFile* file, const char* filename){
     file->text_length = st.st_size;
 }
 
-void read_file(struct parsedFile* file, const char *filename){
+void read_file(parsedFile* file, const char *filename){
     
     // add 2 for \0 at the start and at the beggining
     file->text_real = calloc(file->text_length + 2, sizeof(char));
@@ -180,7 +162,7 @@ void read_file(struct parsedFile* file, const char *filename){
     file->text_length = real_size;
 }
 
-void prepare_lines(struct parsedFile* file){
+void prepare_lines(parsedFile* file){
 
     file->line_amount = count_symb(file->text_shifted, '\n');
     file->line_amount++; // line_amount is 1 more than amount of \n
@@ -194,14 +176,14 @@ void prepare_lines(struct parsedFile* file){
 
 }
 
-void set_both_pointers(struct parsedFile* file) {
+void set_both_pointers(parsedFile* file) {
 
-    file->pointers = calloc(file->line_amount, sizeof(struct string));
+    file->pointers = calloc(file->line_amount, sizeof(String));
     set_st_pointers(file);
     set_end_pointers(file);
 }
 
-void set_st_pointers(struct parsedFile* file) {
+void set_st_pointers(parsedFile* file) {
 
     char * cur_ptr = file->text_shifted; // pointer we will put
     size_t cur_ind = 0; // index to where we will put
@@ -215,7 +197,7 @@ void set_st_pointers(struct parsedFile* file) {
     }
 }
 
-void set_end_pointers(struct parsedFile* file) {
+void set_end_pointers(parsedFile* file) {
     assert(file->pointers[0].ptr_start != NULL);
 
     for (size_t ind = 0; ind < file->line_amount - 1; ind++) {
@@ -234,13 +216,13 @@ void set_end_pointers(struct parsedFile* file) {
 }
 
 
-void print_sorted(struct parsedFile* file){
+void print_sorted(parsedFile* file){
     for (size_t ind = 0; ind < file->line_amount; ind++) {
         printf("%s\n", file->pointers[ind].ptr_start);
     }
 }
 
-void print_un_sorted(struct parsedFile* file){
+void print_un_sorted(parsedFile* file){
     size_t lines_left = file->line_amount;
     char symb = '\0';
     for (size_t ind = 0; lines_left != 0; ind++) {

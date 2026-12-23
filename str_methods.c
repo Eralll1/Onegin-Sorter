@@ -1,4 +1,7 @@
-#include "str_sort.h"
+#include "str_methods.h"
+
+static void swap(void* first, void* second, size_t size);
+static int is_good(char letter);
 
 // it was size_t but it is implementation based, so char* is better
 #define SHIFTED(type, offset, pointer) ((type *)((char *)pointer + offset))
@@ -9,8 +12,10 @@
     *SHIFTED(type, ind, var2) = *SHIFTED(type, 0, buf_p) \
 
 
-// naive
-void swap(void* first, void* second, size_t size){
+
+
+// expects a "good" align
+static void swap(void* first, void* second, size_t size){
 
     int64_t buffer = 0;
     size_t buf_p = (size_t)&buffer;
@@ -39,7 +44,7 @@ void swap(void* first, void* second, size_t size){
     
 }
 
-int is_good(char letter){
+static int is_good(char letter){
     return (letter == '\0') || ('z' >= letter && letter >= 'a') || ('Z' >= letter && letter >= 'A');
 }
 
@@ -60,8 +65,8 @@ void repl_symb(char* str, size_t length, char old, char new_) {
 
 int str_compar(const void* first_, const void* second_){
 
-    char* first  = ((struct string*)first_) ->ptr_start;
-    char* second = ((struct string*)second_)->ptr_start;
+    char* first  = ((struct String*)first_) ->ptr_start;
+    char* second = ((struct String*)second_)->ptr_start;
 
     size_t first_ind = 0;
     size_t second_ind = 0;
@@ -86,8 +91,8 @@ int str_compar(const void* first_, const void* second_){
 
 int str_compar_rev(const void* first_, const void* second_){
 
-    char* first  = ((struct string*)first_) ->ptr_end;
-    char* second = ((struct string*)second_)->ptr_end;
+    char* first  = ((struct String*)first_) ->ptr_end;
+    char* second = ((struct String*)second_)->ptr_end;
 
     size_t first_ind, second_ind;
     first_ind = second_ind = 0;

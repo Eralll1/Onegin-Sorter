@@ -1,0 +1,8 @@
+- [x] make README
+- [x] make enum of exit codes + docs
+- [x] prototypes
+- [x] reorder main.c in logical order
+- [x] merge read file and parse lines with return in struct
+- [x] return codes instead of exceptions(aborts)
+- [x] add command line arguments
+- [x] separate main and str_methods
